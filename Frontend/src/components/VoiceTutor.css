@@ -1,0 +1,663 @@
+
+/* ==========================================
+   STUDYMATE AI - PREMIUM VOICE TUTOR DESIGN
+========================================== */
+
+.voice-tutor-page {
+    min-height: 100vh;
+    padding: 32px;
+    box-sizing: border-box;
+    background: #f5f6fc;
+    color: #20243a;
+    animation: tutorFade 0.4s ease;
+}
+
+@keyframes tutorFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.voice-tutor-header {
+    max-width: 1450px;
+    margin: 0 auto 30px;
+}
+
+.voice-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: 22px;
+    border: 1px solid #e6e5f5;
+    border-radius: 10px;
+    background: white;
+    color: #625bd8;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.voice-back-button:hover {
+    background: #f0efff;
+    transform: translateX(-3px);
+}
+
+.voice-tutor-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin: 0 0 9px;
+    color: #25234a;
+}
+
+.voice-tutor-header p {
+    margin: 0;
+    color: #8589a2;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.voice-tutor-content {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.35fr);
+    gap: 25px;
+    align-items: stretch;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.voice-input-card,
+.voice-answer-card {
+    min-width: 0;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #ececf5;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(48, 42, 110, 0.055);
+    transition: box-shadow 0.25s ease;
+}
+
+.voice-input-card:hover,
+.voice-answer-card:hover {
+    box-shadow: 0 12px 35px rgba(48, 42, 110, 0.09);
+}
+
+.voice-input-card h2,
+.voice-answer-card h2 {
+    margin: 0 0 12px;
+    color: #29264e;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.voice-input-card > p {
+    color: #8589a2;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 24px;
+}
+
+/* ==========================================
+   INPUT LABELS
+========================================== */
+
+.voice-input-card label {
+    display: block;
+    margin: 21px 0 9px;
+    color: #42435f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.voice-input-card input,
+.voice-input-card textarea,
+.voice-input-card select,
+.voice-followup textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #e3e3ef;
+    border-radius: 12px;
+    background: #fafaff;
+    color: #292943;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.voice-input-card input:hover,
+.voice-input-card textarea:hover,
+.voice-input-card select:hover,
+.voice-followup textarea:hover {
+    border-color: #c4c0f5;
+}
+
+.voice-input-card input:focus,
+.voice-input-card textarea:focus,
+.voice-input-card select:focus,
+.voice-followup textarea:focus {
+    border-color: #7770ed;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(111, 102, 237, 0.10);
+}
+
+.voice-input-card textarea,
+.voice-followup textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.7;
+}
+
+.voice-input-card input::placeholder,
+.voice-input-card textarea::placeholder,
+.voice-followup textarea::placeholder {
+    color: #a7a9bb;
+}
+
+.voice-input-card select {
+    cursor: pointer;
+}
+
+/* ==========================================
+   GENERATE BUTTON
+========================================== */
+
+.voice-generate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 27px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #655de5, #9183f5);
+    color: white;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(103, 93, 229, 0.23);
+    transition: all 0.25s ease;
+}
+
+.voice-generate-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 11px 24px rgba(103, 93, 229, 0.32);
+}
+
+.voice-generate-button:active {
+    transform: scale(0.98);
+}
+
+.voice-generate-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   ANSWER CARD
+========================================== */
+
+.voice-answer-card {
+    min-height: 480px;
+}
+
+.voice-answer-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.voice-empty-state {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.voice-empty-state span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95px;
+    height: 95px;
+    margin-bottom: 22px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #eeecff, #f8edff);
+    font-size: 43px;
+    box-shadow: 0 8px 25px rgba(113, 99, 222, 0.10);
+}
+
+.voice-empty-state h3 {
+    margin: 0 0 10px;
+    color: #343253;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.voice-empty-state p {
+    max-width: 300px;
+    color: #9295aa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.voice-loading {
+    padding: 45px 15px;
+    text-align: center;
+    color: #7068e8;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.voice-spinner {
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 15px;
+    border: 4px solid #eceaff;
+    border-top-color: #7068e8;
+    border-radius: 50%;
+    animation: tutorSpin 0.8s linear infinite;
+}
+
+@keyframes tutorSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================
+   AI ANSWER TEXT
+========================================== */
+
+.voice-answer-text {
+    padding: 22px 0;
+    color: #45465f;
+    font-size: 14px;
+    line-height: 1.95;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.voice-answer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+/* ==========================================
+   VOICE CONTROLS
+========================================== */
+
+.voice-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid #eeeeF5;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+.voice-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    border: 1px solid #e5e4f2;
+    border-radius: 11px;
+    background: #f9f8ff;
+    color: #59547f;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.voice-controls button:first-child {
+    border-color: transparent;
+    background: linear-gradient(135deg, #655de5, #8b80f3);
+    color: #ffffff;
+    box-shadow: 0 5px 13px rgba(103, 93, 229, 0.18);
+}
+
+.voice-controls button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #8d84ed;
+}
+
+.voice-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   SPEAKING STATUS
+========================================== */
+
+.voice-speaking-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+    color: #6961df;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   FOLLOW-UP SECTION
+========================================== */
+
+.voice-followup {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid #ecebfa;
+    border-radius: 15px;
+    background: #faf9ff;
+}
+
+.voice-followup h3 {
+    margin: 0 0 15px;
+    color: #343253;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.voice-followup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 14px;
+}
+
+.voice-followup-actions button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #eeecff;
+    color: #625bd5;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.voice-followup-actions button:last-child {
+    background: linear-gradient(135deg, #655de5, #8980f1);
+    color: #ffffff;
+}
+
+.voice-followup-actions button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.voice-followup-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.voice-mic-button {
+    background: #eeecff;
+}
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.voice-error {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid #ffdada;
+    border-radius: 11px;
+    background: #fff3f3;
+    color: #d14343;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   RESET BUTTON
+========================================== */
+
+.voice-reset-button {
+    border: 1px solid #e5e4f2;
+    border-radius: 10px;
+    padding: 11px 17px;
+    background: white;
+    color: #6a6591;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.voice-reset-button:hover {
+    background: #f1efff;
+    border-color: #bcb6f4;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.voice-tutor-footer {
+    max-width: 1450px;
+    margin: 25px auto 0;
+    padding: 18px;
+    color: #9698ad;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+body.dark .voice-tutor-page,
+.dark .voice-tutor-page {
+    background: #111827;
+    color: #f3f4f6;
+}
+
+body.dark .voice-input-card,
+body.dark .voice-answer-card,
+.dark .voice-input-card,
+.dark .voice-answer-card {
+    background: #1f2937;
+    border-color: #374151;
+}
+
+body.dark .voice-tutor-header h1,
+body.dark .voice-input-card h2,
+body.dark .voice-answer-card h2,
+body.dark .voice-input-card label,
+body.dark .voice-empty-state h3,
+body.dark .voice-followup h3,
+body.dark .voice-answer-text,
+.dark .voice-tutor-header h1,
+.dark .voice-input-card h2,
+.dark .voice-answer-card h2,
+.dark .voice-input-card label,
+.dark .voice-empty-state h3,
+.dark .voice-followup h3,
+.dark .voice-answer-text {
+    color: #f3f4f6;
+}
+
+body.dark .voice-input-card input,
+body.dark .voice-input-card textarea,
+body.dark .voice-input-card select,
+body.dark .voice-followup textarea,
+.dark .voice-input-card input,
+.dark .voice-input-card textarea,
+.dark .voice-input-card select,
+.dark .voice-followup textarea {
+    background: #111827;
+    border-color: #374151;
+    color: #f3f4f6;
+}
+
+body.dark .voice-back-button,
+.dark .voice-back-button {
+    background: #273449;
+    border-color: #374151;
+    color: #c4bfff;
+}
+
+body.dark .voice-controls button,
+.dark .voice-controls button {
+    background: #273449;
+    border-color: #374151;
+    color: #f3f4f6;
+}
+
+body.dark .voice-controls button:first-child,
+.dark .voice-controls button:first-child {
+    background: linear-gradient(135deg, #655de5, #8980f1);
+    color: #ffffff;
+}
+
+body.dark .voice-followup,
+.dark .voice-followup {
+    background: #172033;
+    border-color: #374151;
+}
+
+body.dark .voice-followup-actions button,
+.dark .voice-followup-actions button {
+    background: #30365b;
+    color: #d0ccff;
+}
+
+body.dark .voice-followup-actions button:last-child,
+.dark .voice-followup-actions button:last-child {
+    background: #655de5;
+    color: #ffffff;
+}
+
+body.dark .voice-error,
+.dark .voice-error {
+    background: #3a2028;
+    border-color: #71343f;
+    color: #ffb6bd;
+}
+
+body.dark .voice-empty-state span,
+.dark .voice-empty-state span {
+    background: #303052;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+    .voice-tutor-content {
+        grid-template-columns: 1fr;
+    }
+
+    .voice-answer-card {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 650px) {
+    .voice-tutor-page {
+        padding: 20px 14px;
+    }
+
+    .voice-tutor-header h1 {
+        font-size: 25px;
+    }
+
+    .voice-tutor-header p {
+        font-size: 13px;
+    }
+
+    .voice-input-card,
+    .voice-answer-card {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .voice-controls {
+        gap: 9px;
+    }
+
+    .voice-controls button {
+        flex: 1;
+        padding: 11px 9px;
+    }
+
+    .voice-followup {
+        padding: 15px;
+    }
+
+    .voice-followup-actions {
+        flex-direction: column;
+    }
+
+    .voice-followup-actions button {
+        width: 100%;
+    }
+
+    .voice-empty-state {
+        min-height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voice-tutor-page,
+    .voice-spinner {
+        animation: none;
+    }
+
+    .voice-tutor-page *,
+    .voice-tutor-page *::before,
+    .voice-tutor-page *::after {
+        transition: none !important;
+    }
+}

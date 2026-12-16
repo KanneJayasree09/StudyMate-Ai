@@ -1,0 +1,856 @@
+
+/* ==============================
+   CALENDAR PAGE
+================================ */
+
+.calendar-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: linear-gradient(135deg, #f5f3ff, #f8faff, #eef4ff);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #252344;
+}
+
+/* HEADER */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.calendar-eyebrow {
+  color: #8065d9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.calendar-header h1 {
+  font-size: 30px;
+  margin: 0 0 9px;
+  font-weight: 800;
+}
+
+.calendar-header > div > p:last-child {
+  color: #85839b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.calendar-back-btn {
+  padding: 12px 19px;
+  border: 1px solid #e3def8;
+  border-radius: 12px;
+  background: white;
+  color: #7256c9;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calendar-back-btn:hover {
+  background: #7256c9;
+  color: white;
+}
+
+/* STATISTICS */
+
+.calendar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.calendar-stat-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  box-shadow: 0 5px 22px rgba(65, 50, 130, 0.05);
+  border: 1px solid #efedfa;
+}
+
+.calendar-stat-card > span {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #f0ebff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.calendar-stat-card h2 {
+  margin: 0;
+  font-size: 25px;
+  color: #4936a3;
+}
+
+.calendar-stat-card p {
+  margin: 5px 0 0;
+  color: #89869f;
+  font-size: 13px;
+}
+
+/* MAIN CALENDAR LAYOUT */
+
+.calendar-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.calendar-card {
+  background: white;
+  border: 1px solid #efedfa;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 5px 22px rgba(65, 50, 130, 0.05);
+}
+
+/* MONTH HEADER */
+
+.calendar-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.calendar-month-header h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.calendar-month-header p {
+  color: #9995aa;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.calendar-month-controls {
+  display: flex;
+  gap: 9px;
+}
+
+.calendar-month-controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e9e5f7;
+  background: #faf9ff;
+  color: #654bc1;
+  border-radius: 10px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.calendar-month-controls button:hover {
+  background: #7256c9;
+  color: white;
+}
+
+/* WEEKDAYS */
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.calendar-weekdays div {
+  color: #aaa6bb;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+/* CALENDAR DAYS */
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.calendar-empty-day {
+  min-height: 55px;
+}
+
+.calendar-day {
+  position: relative;
+  min-width: 0;
+  height: 55px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  color: #49465f;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: 0.2s;
+}
+
+.calendar-day:hover {
+  background: #f1edff;
+}
+
+.calendar-day.today {
+  background: #eee9ff;
+  color: #674cc8;
+  font-weight: 800;
+  border-color: #d8ceff;
+}
+
+.calendar-day.selected {
+  background: #7155cc;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(113, 85, 204, 0.25);
+}
+
+.calendar-event-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ed9b47;
+}
+
+.calendar-day.selected .calendar-event-dot {
+  background: white;
+}
+
+/* CALENDAR LEGEND */
+
+.calendar-legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid #f0eef6;
+  flex-wrap: wrap;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #88849b;
+  font-size: 11px;
+}
+
+.calendar-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.today-dot {
+  background: #7155cc;
+}
+
+.exam-dot {
+  background: #ed9b47;
+}
+
+.calendar-today-btn {
+  margin-top: 20px;
+  background: #f1edff;
+  color: #684cc5;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* SELECTED DATE */
+
+.selected-date-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.selected-date-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.selected-date-heading p {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #968bbd;
+  margin: 0 0 8px;
+}
+
+.selected-date-heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.selected-date-heading > span {
+  font-size: 30px;
+  background: #f0ebff;
+  padding: 12px;
+  border-radius: 13px;
+}
+
+.add-exam-btn {
+  width: 100%;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #765bd1, #5940b4);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-exam-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(90, 65, 180, 0.2);
+}
+
+.selected-exam-list {
+  margin-top: 20px;
+  flex: 1;
+}
+
+.no-exams {
+  text-align: center;
+  padding: 40px 10px;
+}
+
+.no-exams span {
+  font-size: 38px;
+}
+
+.no-exams h3 {
+  font-size: 15px;
+  margin: 12px 0 5px;
+}
+
+.no-exams p {
+  color: #9995aa;
+  font-size: 12px;
+}
+
+/* SELECTED EXAM ITEM */
+
+.selected-exam-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  background: #faf9ff;
+  border: 1px solid #eeeafa;
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+
+.selected-exam-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  background: #eee9ff;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.selected-exam-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.selected-exam-info h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+
+.selected-exam-info p {
+  color: #8d899f;
+  font-size: 11px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.selected-exam-info > span {
+  display: inline-block;
+  margin-top: 7px;
+  color: #7155cc;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.exam-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.exam-actions button {
+  background: white;
+  border: 1px solid #ebe7f6;
+  border-radius: 7px;
+  width: 29px;
+  height: 29px;
+  cursor: pointer;
+}
+
+/* UPCOMING EXAMS */
+
+.upcoming-section {
+  margin-top: 24px;
+}
+
+.upcoming-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.upcoming-heading h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.upcoming-heading p {
+  color: #9995aa;
+  font-size: 12px;
+  margin: 7px 0 0;
+}
+
+.upcoming-heading > span {
+  font-size: 28px;
+}
+
+.upcoming-exam-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upcoming-exam-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #faf9ff;
+  border: 1px solid #f0edf8;
+  border-radius: 13px;
+}
+
+.upcoming-date-box {
+  min-width: 55px;
+  height: 55px;
+  background: #eee9ff;
+  color: #694dc4;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.upcoming-date-box strong {
+  font-size: 19px;
+}
+
+.upcoming-date-box span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.upcoming-exam-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.upcoming-exam-info h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.upcoming-exam-info p {
+  margin: 0;
+  font-size: 11px;
+  color: #9995aa;
+}
+
+.countdown-label {
+  background: #fff3e5;
+  color: #c17b2c;
+  border-radius: 20px;
+  padding: 7px 11px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.upcoming-edit-btn {
+  border: 1px solid #e6e0f7;
+  background: white;
+  color: #7053c7;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.no-upcoming-exams {
+  text-align: center;
+  padding: 35px;
+  color: #9995aa;
+}
+
+.no-upcoming-exams span {
+  font-size: 35px;
+}
+
+.no-upcoming-exams p {
+  font-size: 13px;
+}
+
+.calendar-message {
+  color: #8e89a2;
+  text-align: center;
+  padding: 25px;
+}
+
+/* EXAM MODAL */
+
+.exam-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(26, 22, 53, 0.55);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.exam-modal {
+  background: white;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(20, 15, 50, 0.2);
+  animation: examModalIn 0.2s ease;
+}
+
+@keyframes examModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.exam-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.exam-modal-header p {
+  color: #8c79c7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 0 8px;
+}
+
+.exam-modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.exam-modal-header button {
+  border: none;
+  background: #f4f1fb;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #62568e;
+}
+
+.exam-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-modal label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #504a69;
+  margin-top: 7px;
+}
+
+.exam-modal input,
+.exam-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 13px;
+  border: 1px solid #e7e3f0;
+  background: #fcfbff;
+  border-radius: 10px;
+  outline: none;
+  color: #39344e;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.exam-modal input:focus,
+.exam-modal textarea:focus {
+  border-color: #8b73d5;
+  box-shadow: 0 0 0 3px rgba(117, 87, 205, 0.09);
+}
+
+.exam-modal textarea {
+  resize: vertical;
+}
+
+.exam-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.exam-form-row > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-form-row input {
+  min-width: 0;
+}
+
+.exam-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.exam-modal-actions button {
+  border: none;
+  padding: 12px 19px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-exam-btn {
+  background: #f1eff7;
+  color: #716b85;
+}
+
+.save-exam-btn {
+  background: #7054c8;
+  color: white;
+}
+
+.calendar-error {
+  color: #d14b4b;
+  background: #fff0f0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .calendar-content {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-stats {
+    gap: 12px;
+  }
+
+  .calendar-stat-card {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar-page {
+    padding: 18px;
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .calendar-header h1 {
+    font-size: 24px;
+  }
+
+  .calendar-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-stat-card {
+    padding: 15px;
+  }
+
+  .calendar-card {
+    padding: 17px;
+  }
+
+  .calendar-day {
+    height: 45px;
+  }
+
+  .calendar-empty-day {
+    min-height: 45px;
+  }
+
+  .upcoming-exam-item {
+    flex-wrap: wrap;
+  }
+
+  .countdown-label {
+    margin-left: 70px;
+  }
+
+  .exam-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .exam-modal {
+    padding: 22px;
+  }
+}
+
+/* =========================================
+   COMPACT CALENDAR AND EXAM SECTIONS
+========================================= */
+
+.calendar-content {
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  align-items: start;
+}
+
+.calendar-card {
+  min-height: 0;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.selected-date-card {
+  min-height: 0;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+/* Reduce calendar height */
+
+.calendar-days {
+  min-height: 0;
+  grid-auto-rows: minmax(48px, auto);
+  row-gap: 5px;
+}
+
+.calendar-day {
+  min-height: 45px;
+  font-size: 14px;
+}
+
+/* Compact Add New Exam button */
+
+.add-exam-btn {
+  min-height: 42px;
+  padding: 10px 15px;
+  margin-top: 10px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+/* Compact exam form */
+
+.exam-modal {
+  padding: 22px;
+  width: min(500px, calc(100% - 30px));
+}
+
+/* Keep dark mode readable */
+
+html[data-theme="dark"] .calendar-card,
+html[data-theme="dark"] .selected-date-card {
+  background: #232940 !important;
+  color: #ffffff;
+  border: 1px solid #414963;
+}
+
+html[data-theme="dark"] .calendar-page h1,
+html[data-theme="dark"] .calendar-page h2,
+html[data-theme="dark"] .calendar-page h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .calendar-page p,
+html[data-theme="dark"] .calendar-page small {
+  color: #c5c9d8;
+}
+
+html[data-theme="dark"] .calendar-day {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .calendar-day.selected {
+  background: #765bd1;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .add-exam-btn {
+  background: #7054ca;
+  color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 950px) {
+  .calendar-content {
+    grid-template-columns: 1fr;
+  }
+}

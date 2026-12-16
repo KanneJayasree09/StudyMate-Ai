@@ -1,0 +1,390 @@
+
+.saved-notes-page {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f7f7fc;
+  font-family: Arial, sans-serif;
+  color: #292743;
+}
+
+.saved-notes-header {
+  margin-bottom: 30px;
+}
+
+.saved-notes-back {
+  background: white;
+  border: 1px solid #e4e2ef;
+  padding: 10px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: #6558e8;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.saved-notes-header h1 {
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.saved-notes-header p {
+  color: #77758b;
+  margin: 0;
+}
+
+.saved-notes-count {
+  background: white;
+  border: 1px solid #eeedf5;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.saved-notes-count > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.saved-notes-count > div > span {
+  font-size: 30px;
+}
+
+.saved-notes-count strong {
+  font-size: 24px;
+  color: #6558e8;
+}
+
+.saved-notes-count p {
+  margin: 4px 0 0;
+  color: #77758b;
+}
+
+.saved-notes-refresh {
+  background: #f0edff;
+  color: #6558e8;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved-notes-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.saved-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.saved-note-card {
+  background: white;
+  border: 1px solid #eeedf5;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(40, 35, 90, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.saved-note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(40, 35, 90, 0.09);
+}
+
+.saved-note-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saved-note-icon {
+  font-size: 27px;
+}
+
+.saved-note-delete {
+  border: none;
+  background: #fff0f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.saved-note-card h2 {
+  font-size: 19px;
+  margin: 18px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.saved-note-preview {
+  color: #77758b;
+  line-height: 1.7;
+  font-size: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 85px;
+}
+
+.saved-note-date {
+  color: #77758b;
+  font-size: 12px;
+  margin: 15px 0 8px;
+}
+
+.saved-note-source {
+  color: #77758b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.saved-note-open {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #f0edff;
+  color: #6558e8;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved-note-open:hover {
+  background: #e5e0ff;
+}
+
+.saved-notes-empty {
+  background: white;
+  border: 1px dashed #d9d5ed;
+  border-radius: 16px;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.saved-notes-empty > div {
+  font-size: 45px;
+}
+
+.saved-notes-empty h2 {
+  margin-bottom: 10px;
+}
+
+.saved-notes-empty p {
+  color: #77758b;
+  line-height: 1.7;
+}
+
+.saved-notes-error {
+  background: #fff0f0;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* OPEN SUMMARY MODAL */
+.saved-note-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 24, 50, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.saved-note-modal {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(30, 25, 70, 0.2);
+}
+
+.saved-note-close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  border: none;
+  background: #f1f0f7;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.saved-note-modal-icon {
+  font-size: 35px;
+}
+
+.saved-note-modal h2 {
+  margin: 15px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.saved-note-modal-date {
+  color: #77758b;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.saved-note-modal-content {
+  background: #f8f7fc;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.saved-note-modal-button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #6558e8, #8b5cf6);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .saved-notes-page {
+    padding: 18px;
+  }
+
+  .saved-notes-header h1 {
+    font-size: 25px;
+  }
+
+  .saved-note-modal {
+    padding: 23px;
+  }
+}
+
+/* CUSTOM DELETE CONFIRMATION */
+.delete-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 24, 50, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10000;
+  animation: deleteFadeIn 0.2s ease;
+}
+
+.delete-confirm-dialog {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(30, 25, 70, 0.2);
+  animation: deleteDialogIn 0.25s ease;
+}
+
+.delete-confirm-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: #fff0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin: 0 auto 20px;
+}
+
+.delete-confirm-dialog h2 {
+  color: #292743;
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.delete-confirm-dialog p {
+  color: #77758b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.delete-cancel-button,
+.delete-confirm-button {
+  flex: 1;
+  padding: 13px 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-cancel-button {
+  background: #f0edff;
+  color: #6558e8;
+}
+
+.delete-cancel-button:hover {
+  background: #e4dfff;
+}
+
+.delete-confirm-button {
+  background: linear-gradient(135deg, #e34d5b, #c92f43);
+  color: white;
+  box-shadow: 0 5px 13px rgba(201, 47, 67, 0.18);
+}
+
+.delete-confirm-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(201, 47, 67, 0.25);
+}
+
+@keyframes deleteFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes deleteDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .delete-confirm-dialog {
+    padding: 25px 20px;
+  }
+
+  .delete-confirm-actions {
+    flex-direction: column-reverse;
+  }
+}
