@@ -12,6 +12,15 @@ StudyMate AI provides students with an integrated learning environment featuring
 
 The application uses a modern web development stack with React, JavaScript, Node.js, Express.js, Firebase, and Google's Gemini AI.
 
+
+## Application Screenshots
+
+### Dashboard
+
+The dashboard provides an overview of study activities, upcoming examinations, and completed tasks.
+
+![StudyMate AI Dashboard](screenshots/dashboard.png)
+
 ## Key Features
 
 ### 1. Dashboard
